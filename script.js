@@ -77,7 +77,7 @@ const CONFIG = {
     { photo: "main after acara perpisahan.jpeg", caption: "Main after acara perpisahan", date: "6 Mei 2026" },
     { photo: "first fresh flower.jpeg", caption: "first fresh flower", date: "10 Juni 2026" },
     { photo: "duo teknik gacor.jpeg", caption: "Duo teknik gacor", date: "19 Agustus 2026" },
-    { photo: "marina with you.jpeg", caption: "Marina with you", date: "23 Agustus 2026" }
+    { photo: "Marina with you.jpeg", caption: "Marina with you", date: "23 Agustus 2026" }
   ],
 
   /* ---------- 5. UCAPAN & DOA ---------- */
