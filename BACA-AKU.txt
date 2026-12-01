@@ -1,0 +1,59 @@
+HAPPY 11th MENSIVE - Panduan Singkat
+====================================
+
+CARA MEMBUKA (laptop)
+  Ekstrak zip, lalu klik dua kali index.html.
+  Password: 1-1-2026 (boleh juga 01-01-2026 atau 01/01/2026)
+
+STRUKTUR
+  index.html   susunan 7 halaman
+  style.css    tampilan dan animasi
+  script.js    logika + CONFIG (semua teks pribadi ada di paling atas)
+  assets/      photos, audio, fonts, icons, illustrations, decorations
+
+YANG PERLU KAMU GANTI SEBELUM DIKIRIM
+  [ ] senderName (tanda tangan, sekarang "Pacarmu")
+  [ ] Cerita dan tanggal bertanda [ ... ] di bagian "story"
+  [ ] Caption dan "[Tanggal foto]" di bagian "memories"
+  [ ] Judul lagu dan penyanyi di hadiah "Our Song"
+  [ ] Foto di assets/photos
+  [ ] Lagu di assets/audio/our-song.mp3 (sekarang melodi contoh)
+  Buka script.js dengan Notepad / VS Code. Ubah HANYA tulisan di dalam
+  tanda kutip, lalu simpan dan muat ulang halamannya.
+  Kalau teksmu memakai tanda kutip ganda, tulis \" .
+
+MENGGANTI FOTO
+  Cara termudah: timpa file lama dengan nama yang sama
+    story-1.jpg ... story-5.jpg       (halaman Our Story)
+    memory-01.jpg ... memory-10.jpg   (galeri dan finale)
+  - Nama file harus persis sama (huruf kecil, akhiran .jpg).
+  - Foto iPhone berformat HEIC harus diubah ke JPG dulu.
+  - Bentuk frame otomatis mengikuti rasio foto, tanpa crop.
+  - Perkecil foto ke sisi terpanjang sekitar 1600 px agar ringan.
+  - Tambah foto: salin file baru, lalu tambah satu baris di "memories".
+  - Finale menampilkan 16 foto di HP dan 20 di laptop; jika fotonya
+    lebih sedikit, foto akan diulang.
+
+MENGGANTI FONT JUDUL KE PLAYFAIR DISPLAY (opsional)
+  Paket ini memakai Lora untuk judul (kecuali perangkat sudah punya
+  Playfair Display) dan TeX Gyre Chorus untuk tulisan tangan.
+  Untuk memakai Playfair Display di semua perangkat:
+  1. Unduh dari Google Fonts, simpan sebagai
+     assets/fonts/PlayfairDisplay.ttf
+  2. Tambahkan di bagian atas style.css:
+     @font-face { font-family: "Playfair Display"; font-weight: 400 700;
+       src: url("assets/fonts/PlayfairDisplay.ttf"); }
+  Font tulisan tangan lain (mis. Dancing Script) caranya sama, dengan
+  font-family: "Handwritten" menggantikan baris yang sudah ada.
+
+MENGIRIM KE HP MAS
+  File zip kurang nyaman dibuka langsung di HP. Unggah folder ini ke
+  hosting statis (misalnya Netlify Drop atau GitHub Pages), lalu kirim
+  link-nya.
+  Catatan: siapa pun yang punya link bisa melihat isi file, termasuk
+  password. Login ini kejutan romantis, bukan pengaman data.
+
+MUSIK
+  background.mp3 dan our-song.mp3 adalah melodi kotak musik buatan
+  khusus sebagai contoh. Musik menyala setelah Sign In dan bisa
+  dimatikan lewat tombol di kanan atas.

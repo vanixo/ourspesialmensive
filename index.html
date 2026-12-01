@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5E0F1A">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Happy 11th Mensive ❤️ Our Little World</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p class="noscript">Aktifkan JavaScript untuk membuka dunia kecil kita ❤️</p></noscript>
+
+  <!-- Teks pribadi, tanggal, foto, dan lagu diedit di bagian CONFIG pada script.js -->
+
+  <button type="button" id="musicBtn" class="music-btn" aria-label="Putar musik" aria-pressed="false" hidden>
+    <img src="music-off.svg" alt="">
+  </button>
+
+  <main id="app">
+
+    <!-- 1. LOGIN -->
+    <section class="page page-login is-active" data-title="Welcome" aria-labelledby="t1">
+      <div class="decor" data-decor="heart,heart-line,flower,bow,sparkle" data-count="26" data-motion="rise" aria-hidden="true"></div>
+      <div class="content narrow">
+        <div class="login-card">
+          <img class="card-bow" src="bow.svg" alt="">
+          <div class="heartbeat"><img src="heart.svg" alt=""></div>
+          <h1 id="t1">Welcome to Our Little World</h1>
+          <p class="subtitle">A little place filled with our memories and love.</p>
+          <form id="loginForm" novalidate>
+            <label for="nameInput">Your Name</label>
+            <input id="nameInput" type="text" placeholder="Enter your name..." maxlength="30" autocomplete="off" required>
+            <label for="dateInput">Our Special Date</label>
+            <input id="dateInput" type="text" placeholder="DD-MM-YYYY" maxlength="10" autocomplete="off" required>
+            <p id="loginMsg" class="login-msg" role="alert" aria-live="assertive"></p>
+            <button type="submit" class="btn btn-primary btn-wide"><span>Sign In</span> <span class="btn-heart" aria-hidden="true">♥</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LETTER -->
+    <section class="page page-letter" data-title="A Letter" aria-labelledby="t2">
+      <div class="decor" data-decor="envelope,heart,bow,sparkle,heart-line" data-count="20" data-motion="float" aria-hidden="true"></div>
+      <div class="content">
+        <header class="page-head">
+          <p class="eyebrow">A Letter Just for You</p>
+          <h2 id="t2">Open the Letter</h2>
+          <p class="lead" id="letterTeaser">Someone has a little something for you...</p>
+        </header>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <div class="envelope" id="envelope" aria-hidden="true">
+            <div class="env-back"></div>
+            <div class="env-paper"><span>For you</span><i></i><i></i><i></i></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">♥</div>
+            <img class="env-bow" src="bow.svg" alt="">
+          </div>
+          <p class="env-to hand" id="envelopeTo"></p>
+          <button type="button" class="btn btn-primary" id="openLetterBtn">Open My Letter</button>
+        </div>
+
+        <div class="letter-wrap" id="letterWrap" hidden>
+          <div class="orbit" aria-hidden="true"></div>
+          <article class="letter-paper" tabindex="-1">
+            <span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>
+            <p class="letter-greet hand" id="letterGreet"></p>
+            <div class="letter-body hand" id="letterBody" aria-live="polite"></div>
+            <div class="signature" id="signature">
+              <p class="hand" id="signClosing"></p>
+              <p class="hand sign-name" id="signName"></p>
+              <svg viewBox="0 0 200 40" aria-hidden="true"><path d="M5 28C40 5 55 38 88 22c10-6 4-20-5-13-9 8 5 24 17 27 12-3 26-19 17-27-9-7-15 7-5 13 26 16 48-12 78-4" pathLength="1"/></svg>
+            </div>
+          </article>
+          <div class="row">
+            <button type="button" class="btn btn-ghost" id="skipLetterBtn">Tampilkan semua</button>
+            <button type="button" class="btn btn-ghost" id="closeLetterBtn">Masukkan lagi ke amplop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STORY -->
+    <section class="page page-story light" data-title="Our Story" aria-labelledby="t3">
+      <div class="decor" data-decor="flower-red,heart-deep,star,bow" data-count="18" data-motion="sway" aria-hidden="true"></div>
+      <div class="content">
+        <header class="page-head">
+          <p class="eyebrow">Where Everything Begins</p>
+          <h2 id="t3">Our Story</h2>
+          <p class="lead serif">"Every Love Story Has a Beginning, and This Is Ours."</p>
+        </header>
+        <p class="note-intro hand reveal" id="storyIntro"></p>
+        <p class="counter reveal" id="dayCounter"></p>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="to-be hand reveal">...to be continued, bareng kamu ♥</p>
+      </div>
+    </section>
+
+    <!-- 4. MEMORIES -->
+    <section class="page page-memories" data-title="Memories" aria-labelledby="t4">
+      <div class="decor" data-decor="star,sparkle,heart,flower" data-count="22" data-motion="twinkle" aria-hidden="true"></div>
+      <div class="content wide">
+        <header class="page-head">
+          <p class="eyebrow">Our Little Memories</p>
+          <h2 id="t4">Moments Worth Keeping</h2>
+          <p class="lead serif">"Little Moments, Forever Memories."</p>
+        </header>
+        <p class="intro-text reveal" id="memoryIntro"></p>
+        <div class="gallery" id="gallery"></div>
+        <p class="hint">Ketuk fotonya untuk memperbesar ♥</p>
+      </div>
+    </section>
+
+    <!-- 5. WISHES -->
+    <section class="page page-wishes light" data-title="Wishes" aria-labelledby="t5">
+      <div class="decor" data-decor="flower,flower-red,heart-deep,bow" data-count="20" data-motion="fall" aria-hidden="true"></div>
+      <div class="content narrow-journal">
+        <header class="page-head">
+          <p class="eyebrow">My Wishes for Us</p>
+          <h2 id="t5">Thank You for Being You</h2>
+        </header>
+        <div id="journal"></div>
+      </div>
+    </section>
+
+    <!-- 6. GIFT -->
+    <section class="page page-gift" data-title="Gift Box" aria-labelledby="t6">
+      <div class="decor" data-decor="sparkle,heart,star,bow" data-count="24" data-motion="twinkle" aria-hidden="true"></div>
+      <div class="content narrow">
+        <header class="page-head">
+          <p class="eyebrow">A Box Full of Love</p>
+          <h2 id="t6">Little Surprises for You</h2>
+          <p class="lead serif">"A Little Box, A Lot of Love."</p>
+        </header>
+
+        <div class="gift-stage" id="giftStage">
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <button type="button" class="giftbox" id="giftBox" aria-label="Buka kotak hadiah">
+            <span class="glow"></span>
+            <span class="box-lid"><img src="bow.svg" alt=""></span>
+            <span class="box-body"><span>♥</span></span>
+          </button>
+          <article class="gift-card" id="giftCard" hidden tabindex="-1" aria-live="polite">
+            <img id="giftImg" src="gift-heart.svg" alt="">
+            <p class="eyebrow" id="giftSub"></p>
+            <h3 id="giftTitle"></h3>
+            <p class="gift-msg hand" id="giftMsg"></p>
+            <div id="giftExtra"></div>
+          </article>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="openGiftBtn">Tap to Open Your Gift</button>
+        </div>
+        <p class="gift-count" id="giftCount"></p>
+        <div class="collection" id="collection" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 7. FINALE -->
+    <section class="page page-finale" data-title="Finale" aria-labelledby="t7">
+      <h2 class="sr-only" id="t7">The Grand Finale — You Are My Favorite Chapter</h2>
+      <div class="cinema" id="cinema">
+        <div class="soft-light" aria-hidden="true"></div>
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div class="decor" data-decor="heart,sparkle,heart-line" data-count="18" data-motion="rise" aria-hidden="true"></div>
+        <div class="photo-heart" id="photoHeart" aria-hidden="true"></div>
+
+        <div class="intro" id="finaleIntro">
+          <p class="eyebrow">The Grand Finale</p>
+          <p class="intro-title">You Are My Favorite Chapter</p>
+          <p>Siapkan hatimu. Lebih seru kalau suaranya dinyalakan.</p>
+          <button type="button" class="btn btn-primary" id="startFinaleBtn">Mulai Kejutannya ✨</button>
+        </div>
+
+        <p class="caption hand" id="finaleCaption" aria-live="polite"></p>
+
+        <div class="message" id="finaleMessage" hidden>
+          <div class="message-inner" tabindex="-1">
+            <p class="quote">"And If I Could Choose Again, I'd Still Choose This Story With You."</p>
+            <p class="happy">Happy 11th Mensive, Mas Sayanggg!&nbsp;❤️</p>
+            <p class="closing" id="finaleClosing"></p>
+            <p class="hand finale-sign" id="finaleSign"></p>
+            <div class="row">
+              <button type="button" class="btn btn-ghost" id="viewHeartBtn">Lihat hati kita</button>
+              <button type="button" class="btn btn-ghost" id="replayBtn">Putar ulang</button>
+              <button type="button" class="btn btn-primary" id="restartBtn">Kembali ke awal</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost corner-btn" id="skipFinaleBtn" hidden>Lewati animasi</button>
+        <button type="button" class="btn btn-primary corner-btn" id="backMessageBtn" hidden>Baca pesannya lagi</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Navigasi perjalanan" hidden>
+    <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">‹</span> <span>Previous</span></button>
+    <div class="progress">
+      <ol id="dots"></ol>
+      <p id="progressLabel" aria-live="polite"></p>
+    </div>
+    <button type="button" class="nav-btn nav-next" id="nextBtn"><span>Next</span> <span aria-hidden="true">›</span></button>
+  </nav>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Perbesar foto" hidden>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Tutup">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+    <figure>
+      <img id="lbImg" src="memory-01.jpg" alt="">
+      <figcaption><span class="hand" id="lbCaption"></span><small id="lbDate"></small></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true"><img src="heart.svg" alt=""></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
